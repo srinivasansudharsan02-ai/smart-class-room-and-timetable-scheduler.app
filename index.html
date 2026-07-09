@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Classroom & Timetable Scheduler</title>
+  
+  <!-- Custom Fonts & Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- CDNs for Icons, Charts, and QR Generator -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- Main Application Wrapper -->
+  <div id="app-root">
+    <!-- Sidebar and Workspace panels are dynamically rendered here by app.js -->
+  </div>
+
+  <!-- AI Chatbot Drawer Panel Overlay -->
+  <div class="chat-drawer" id="chat-drawer">
+    <div class="chat-header">
+      <h3 style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="cpu" style="color:var(--accent-color);"></i>
+        AI Campus Assistant
+      </h3>
+      <button class="btn-icon-only" style="width:28px; height:28px;" id="close-chat">×</button>
+    </div>
+    
+    <!-- Messages viewport -->
+    <div class="chat-messages" id="chat-messages-list">
+      <!-- Injected by app.js -->
+    </div>
+    
+    <!-- User Input form -->
+    <form class="chat-input-area" id="chat-form">
+      <input type="text" class="form-control" id="chat-input" placeholder="Type a message or command..." autocomplete="off">
+      <button class="btn btn-secondary btn-icon-only" type="button" id="mic-btn" title="Speak Command">
+        <i data-lucide="mic"></i>
+      </button>
+      <button class="btn btn-primary btn-icon-only" type="submit" id="send-chat" title="Send Message">
+        <i data-lucide="send"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Application Modules Entry Scripts -->
+  <script src="db.js"></script>
+  <script src="scheduler.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
